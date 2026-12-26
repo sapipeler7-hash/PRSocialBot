@@ -173,6 +173,7 @@ public class MainActivity extends Activity {
     }
 
     
+
 private void openPending() {
     if (pending == null) {
         show("Tidak ada tugas aktif.");
@@ -201,6 +202,7 @@ private void openPending() {
         show("Gagal membuka tautan: " + e.getMessage());
     }
 }
+
 
 
     private void reportPending() {
