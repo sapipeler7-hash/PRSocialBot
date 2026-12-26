@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'com.prsocial.bot'
+    namespace 'com.prsocialbot.app'
     compileSdk 35
 
     defaultConfig {
-        applicationId 'com.prsocial.bot'
+        applicationId 'com.prsocialbot.app'
         minSdk 23
         targetSdk 28
         versionCode 1
