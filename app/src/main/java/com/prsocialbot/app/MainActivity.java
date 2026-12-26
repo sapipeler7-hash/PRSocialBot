@@ -172,15 +172,36 @@ public class MainActivity extends Activity {
         });
     }
 
-    private void openPending() {
-        if (pending == null) { show("Tidak ada tugas aktif."); return; }
-        String url = pending.optString("url", "");
-        if (url.isEmpty()) { show("Tugas tidak memiliki URL."); return; }
-        try {
-            Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-            startActivity(i);
-        } catch (Exception e) { show("Tidak bisa membuka URL."); }
+    
+private void openPending() {
+    if (pending == null) {
+        show("Tidak ada tugas aktif.");
+        return;
     }
+
+    String url = pending.optString("url", "");
+
+    if (url.isEmpty()) {
+        show("Tugas tidak memiliki URL.");
+        return;
+    }
+
+    try {
+        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+        intent.setPackage("com.instagram.android");
+
+        try {
+            startActivity(intent);
+        } catch (Exception e) {
+            Intent browser = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+            startActivity(browser);
+        }
+
+    } catch (Exception e) {
+        show("Gagal membuka tautan: " + e.getMessage());
+    }
+}
+
 
     private void reportPending() {
         if (pending == null) { show("Tidak ada tugas aktif."); return; }
