@@ -6,7 +6,7 @@
         android:label="PR SOCIAL BOT"
         android:usesCleartextTraffic="false">
         <activity
-            android:name="com.prsocial.bot.MainActivity"
+            android:name="com.prsocialbot.app.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
